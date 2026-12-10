@@ -2,35 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Chatyear builds small tools for file automation, data visualization, and game-mod compatibility. Selected work by dcy-2020.">
-<title>Chatyear · Small tools, clear results</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f0e8">
+<meta name="description" content="Chatyear is the independent work of dcy‑2020: Python utilities, offline CSV plotting and tools for game mods.">
+<link rel="canonical" href="https://chatyear.me/">
+<title>Chatyear | Small tools for messy work</title>
 <style>
-:root{color-scheme:light;--ink:#192322;--muted:#455552;--paper:#f5f4ee;--white:#fffefa;--line:#ced6cb;--accent:#185b4c}
-*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:69rem;margin:auto;padding:0 clamp(1.1rem,4vw,3rem)}header,footer{border-block-end:1px solid var(--line)}header .wrap,footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1.5rem;padding-block:1rem}.brand{font-weight:800;color:var(--ink);text-decoration:none}nav{display:flex;gap:1rem;font-size:.9rem}.hero{padding-block:clamp(3rem,8vw,6rem) 3rem}.tag{margin:0;color:var(--accent);font:700 .83rem/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}h1,h2,h3{line-height:1.13;margin:0}h1{font-size:clamp(2.45rem,7vw,5rem);letter-spacing:-.055em;margin-block:.5rem 1rem;max-width:15ch}h2{font-size:clamp(1.75rem,4vw,2.55rem);letter-spacing:-.035em}h3{font-size:1.35rem;margin-top:.45rem}p{max-width:62ch}.intro{font-size:clamp(1.08rem,2.2vw,1.35rem);color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.25rem 0}.card{background:var(--white);border:1px solid var(--line);border-radius:.85rem;padding:clamp(1.05rem,3vw,1.9rem)}.featured{grid-column:1/-1;border-top:4px solid var(--accent)}.actions{display:flex;gap:.6rem 1.25rem;flex-wrap:wrap}.proof{color:var(--muted);font-size:.93rem}.work{padding-bottom:3rem}.scope{padding-block:2.4rem 3rem;border-block-start:1px solid var(--line)}footer{border-block-start:1px solid var(--line);border-block-end:0;font-size:.88rem;color:var(--muted)}@media(max-width:640px){.grid{grid-template-columns:1fr}.featured{grid-column:auto}}
+:root{color-scheme:light;--paper:#f4f0e8;--ink:#17252e;--muted:#475760;--line:#c4c7c3;--light:#fffdf8;--rust:#963d22;--lime:#e0ef98;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.22em}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.05;letter-spacing:-.045em}
+.wrap{max-width:76rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.skip{position:absolute;top:-10rem;background:var(--light);z-index:2;padding:.6rem}.skip:focus{top:0}
+.head{border-bottom:1px solid var(--line)}
+.head-inner,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem}
+.wordmark{display:inline-flex;align-items:center;gap:.65rem;font-weight:850;text-decoration:none;letter-spacing:-.035em;font-size:1.25rem}
+.mark{display:grid;place-items:center;width:2rem;height:2rem;background:var(--ink);color:var(--lime);font:700 .86rem var(--mono);border-radius:.3rem}
+nav{display:flex;flex-wrap:wrap;gap:.85rem 1.4rem;font-size:.9rem;font-weight:650}nav a{text-decoration:none}nav a:hover,.wordmark:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(1.6rem,5vw,4.5rem);align-items:center;padding-block:clamp(3.1rem,8vw,6.5rem)}
+.eyebrow,.label{font:700 .76rem/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.eyebrow{color:var(--rust)}
+h1{font-size:clamp(2.9rem,7.2vw,6.35rem);line-height:.96;margin-block:.8rem 1.25rem;max-width:10.4ch}
+.intro{color:var(--muted);font-size:clamp(1.02rem,1.65vw,1.24rem);max-width:41ch}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.15rem;margin-top:1.4rem}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:.55rem;padding:.7rem 1rem;min-height:2.8rem;border:1px solid var(--ink);border-radius:.3rem;background:var(--ink);color:var(--light);font:700 .9rem/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.button:hover{background:#30424d}
+.board{background:var(--ink);color:var(--light);border-radius:.65rem;overflow:hidden;box-shadow:0 .55rem 0 #192a2e1c}
+.board-head,.board-foot{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.85rem 1rem;font:600 .72rem/1.45 var(--mono)}
+.board-head{border-bottom:1px solid #4b6269;color:var(--lime)}
+.board-foot{border-top:1px solid #4b6269;color:#d8e2df}
+.board svg{display:block;width:100%;height:auto}
+.work{padding-block:1.5rem 4rem;border-top:1px solid var(--line)}
+.section-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.55rem;align-items:baseline;margin:0 0 1.35rem}
+h2{font-size:clamp(2.05rem,4.5vw,3.65rem)}
+h3{font-size:clamp(1.45rem,2.65vw,2.05rem);margin:.45rem 0 .65rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;min-width:0;gap:.65rem;background:var(--light);border:1px solid var(--line);border-radius:.55rem;padding:clamp(1.15rem,3vw,2rem)}
+.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr .67fr;gap:clamp(1rem,3vw,2.4rem);border-top:4px solid var(--rust)}
+.card p:not(.eyebrow){color:var(--muted);max-width:56ch}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.1rem;margin-top:auto;padding-top:.85rem;font-size:.9rem;font-weight:700}
+.links a:hover,.text-link:hover{color:var(--rust)}
+.evidence{align-self:center;background:#e8ede8;border-radius:.35rem;padding:1rem 1.1rem}
+.evidence dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.65rem 0}
+.evidence dl div{border-top:1px solid #a4aea8;padding-top:.5rem}
+.evidence dt{font-size:.78rem;color:var(--muted)}
+.evidence dd{margin:0;font:750 clamp(1.8rem,4.4vw,3rem)/1 var(--mono);order:-1}
+.evidence dl div{display:flex;flex-direction:column;gap:.25rem}
+.card .fine,.fine{font-size:.83rem}
+.tags{display:flex;gap:.45rem;flex-wrap:wrap;list-style:none;margin:.25rem 0 0;padding:0;font:600 .73rem/1.4 var(--mono)}
+.tags li{padding:.24rem .46rem;border:1px solid var(--line);border-radius:.22rem}
+.contract{border-block:1px solid var(--line);background:#e9e6d7;padding-block:clamp(2rem,6vw,4rem)}
+.contract-grid{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:clamp(1.3rem,4vw,3rem)}
+.contract p{margin-top:.8rem;max-width:52ch;color:var(--muted)}
+.brief{min-width:0;background:var(--light);border:1px solid var(--line);border-radius:.55rem;padding:clamp(1rem,3vw,1.45rem)}
+.brief textarea{display:block;width:100%;height:7.4rem;resize:vertical;margin:.65rem 0;padding:.65rem;background:#f4f2eb;border:1px solid #9ba39e;border-radius:.3rem;color:var(--ink);font:.88rem/1.5 var(--mono)}
+.brief .button{background:var(--lime);color:var(--ink)}.brief .button:hover{background:#d0e07e}.brief button[hidden]{display:none}
+#copy-status{min-height:1.3rem;display:inline-block;color:var(--muted);font-size:.82rem;margin-left:.5rem}
+.foot{font-size:.86rem;color:var(--muted)}
+@media(max-width:720px){.hero,.featured,.contract-grid{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:2.6rem}.board{max-width:32rem}.featured{grid-column:auto}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){nav{gap:.5rem .8rem}.head-inner{gap:.45rem}.board-head,.board-foot{padding-inline:.6rem}}
 </style>
 </head>
 <body id="top">
-<header><div class="wrap"><a class="brand" href="#top">chatyear.me</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#collaborate">Work with me</a></nav></div></header>
-<main class="wrap">
-<section class="hero" aria-labelledby="intro-title">
-<p class="tag">Independent projects · dcy-2020</p>
-<h1 id="intro-title">I build small tools for tedious jobs.</h1>
-<p class="intro">I’m Chatyear. I like tools that do one thing well: turn a folder of data into useful charts, automate a repetitive file task, or make a game mod easier to maintain. I care about showing what changed and making it possible to undo.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap head-inner">
+<a class="wordmark" href="#top"><span class="mark" aria-hidden="true">CY</span> Chatyear</a>
+<nav aria-label="Main"><a href="#work">Projects</a><a href="#collaborate">Work with me</a><a href="https://github.com/dcy-2020">GitHub</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="hero-title">
+<div><p class="eyebrow">Independent developer / dcy-2020</p><h1 id="hero-title">Small tools for messy work.</h1>
+<p class="intro">I’m Chatyear. I write Python utilities, build offline plotting tools, and fix game-mod problems I can reproduce. I like results you can inspect and changes you can undo.</p>
+<div class="actions"><a class="button" href="#work">See my work</a><a class="text-link" href="#collaborate">Have a task?</a></div></div>
+<figure class="board">
+<div class="board-head"><span>01 / WORKBENCH</span><span>LOCAL PROCESSING</span></div>
+<svg viewBox="0 0 480 264" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Illustration of the Batch XY workflow</title><desc id="diagram-desc">Three matching CSV or TSV files are turned into one overlay plot and separate plots.</desc>
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0v18" fill="none" stroke="#3b545d" stroke-width="1"/></pattern></defs>
+<rect x="24" y="30" width="432" height="205" rx="7" fill="url(#grid)" stroke="#587077"/>
+<g fill="none" stroke="#789098" stroke-width="1.2"><path d="M176 188h248M176 188V68M52 104h90l25 26m-115 0h115m-115 26h90l25-26"/></g>
+<g fill="#17252e" stroke="#5f7b80"><rect x="45" y="87" width="100" height="28" rx="3"/><rect x="45" y="116" width="100" height="28" rx="3"/><rect x="45" y="145" width="100" height="28" rx="3"/></g>
+<g fill="#d8e2df" font-family="monospace" font-size="12"><text x="58" y="105">run_a.csv</text><text x="58" y="134">run_b.csv</text><text x="58" y="163">run_c.tsv</text><text x="184" y="60">XY OVERLAY</text><text x="184" y="211">+ ONE PLOT PER FILE</text></g>
+<g fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#e0ef98" d="M188 171C233 175 233 119 269 132S314 112 335 97s53-41 82-30"/><path stroke="#f3a98a" d="M188 161C220 159 243 144 268 150s51-38 77-39 44-32 72-21" stroke-dasharray="5 5"/><path stroke="#9cd7e0" d="M188 175C235 182 237 160 266 163s43-32 80-31 46-26 71-22" stroke-dasharray="1 6"/></g>
+</svg>
+<figcaption class="board-foot"><span>CSV / TSV → CHARTS</span><span>ILLUSTRATIVE DATA</span></figcaption>
+</figure>
 </section>
-<section class="work" id="work" aria-labelledby="work-title">
-<h2 id="work-title">Selected work</h2>
+<section class="wrap" id="work" aria-labelledby="work-title"><div class="work">
+<div class="section-title"><h2 id="work-title">Selected projects</h2><p class="label">01–03 / Code, tools &amp; mods</p></div>
 <div class="grid">
-<article class="card featured"><p class="tag">01 / Python CLI · Compatibility</p><h3>The Witcher 3 Compatibility Tool</h3>
-<p>After a game update, some older mod scripts needed narrowly scoped fixes. I turned one recurring naming conflict into a Python tool that scans for issues, previews a diff, and backs up changes before applying them.</p>
-<p class="proof"><strong>What I verified:</strong> 56 scripts analyzed from an old backup; a separate staged workflow applied changes and restored the original bytes on 49 script copies. The tool does not claim to make every mod compatible or verify the game at runtime.</p>
-<div class="actions"><a href="https://github.com/dcy-2020/witcher3-compat-tool/blob/main/README.en.md">English project notes</a><a href="https://github.com/dcy-2020/witcher3-compat-tool/blob/main/docs/VALIDATION.md">Validation details</a></div></article>
-<article class="card"><p class="tag">02 / CSV · Data visualization</p><h3>Batch XY Plot Pack</h3><p>A local browser tool that turns matching CSV or TSV runs into one comparison chart and individual XY plots, with editable SVG and PNG exports. No data upload is required.</p><div class="actions"><a href="https://dcface.gumroad.com/l/batch-xy-plot-pack">Examples and tool details</a></div></article>
-<article class="card"><p class="tag">03 / JavaScript · Modding</p><h3>Phantom Blade Zero: Manual Save Slots</h3><p>A lightweight mod that raises the manual save cap while keeping the game’s existing save menu. Its release notes document in-game testing with 27 manual saves.</p><div class="actions"><a href="https://github.com/dcy-2020/PBZManualSave500">Project and test notes</a><a href="https://www.nexusmods.com/phantombladezero/mods/1080">Nexus Mods</a></div></article>
-</div>
-</section>
-<section class="scope" id="collaborate" aria-labelledby="scope-title"><h2 id="scope-title">Good projects to send my way</h2><p>One-off Python utilities, CSV or Excel workflows, offline plotting, and reproducible game-mod compatibility issues. A short description, a non-sensitive example and the expected output are usually enough to define a first milestone.</p><p>If I sent you this page with a proposal, reply on the same platform so the scope and payment stay in one place.</p><a href="https://github.com/dcy-2020">Find me on GitHub</a></section>
+<article class="card featured"><div><p class="eyebrow">01 / Python CLI</p><h3>The Witcher 3 Compatibility Tool</h3><p>I turned a recurring naming conflict in older mod scripts into a Python tool. It scans for issues, previews a diff and makes backups before changing files.</p><div class="links"><a href="https://github.com/dcy-2020/witcher3-compat-tool/blob/main/README.en.md">Read the project notes</a><a href="https://github.com/dcy-2020/witcher3-compat-tool/blob/main/docs/VALIDATION.md">See the validation</a></div></div>
+<div class="evidence"><span class="label">What I tested</span><dl><div><dt>Scripts scanned from a backup</dt><dd>56</dd></div><div><dt>Staged copies restored byte for byte</dt><dd>49</dd></div></dl><p class="fine">The rollback test used copies. It did not test mods in-game.</p></div>
+</article>
+<article class="card"><div><p class="eyebrow">02 / Offline plotting</p><h3>Batch XY Plot Pack</h3><p>Open a batch of matching CSV or TSV files to get an overlay and one XY plot per file. Export editable SVGs or PNGs. The files stay in your browser.</p></div><ul class="tags" aria-label="Project details"><li>CSV / TSV</li><li>SVG / PNG</li><li>No upload</li></ul><div class="links"><a href="https://dcface.gumroad.com/l/batch-xy-plot-pack">See examples on Gumroad</a></div></article>
+<article class="card"><div><p class="eyebrow">03 / JavaScript mod</p><h3>Phantom Blade Zero: Manual Save Slots</h3><p>Raises the manual save cap without replacing the game’s save menu. The release notes document in-game testing with 27 manual saves.</p></div><ul class="tags" aria-label="Project details"><li>Game mod</li><li>Tested in-game</li></ul><div class="links"><a href="https://github.com/dcy-2020/PBZManualSave500">Read the test notes</a><a href="https://www.nexusmods.com/phantombladezero/mods/1080">View on Nexus Mods</a></div></article>
+</div></div></section>
+<section class="contract" id="collaborate" aria-labelledby="contract-title"><div class="wrap contract-grid">
+<div><span class="eyebrow">Work with me</span><h2 id="contract-title">Tell me what you need built.</h2><p>A Python script, a repetitive CSV or Excel workflow, a batch of plots, or a mod bug with clear steps to reproduce. Tell me what you have and what a good result looks like.</p><p class="fine">If I shared this with a proposal, reply on that platform. Keep sensitive data out of the first sample.</p></div>
+<div class="brief"><label class="label" for="brief-text">A short brief you can copy</label><textarea id="brief-text" readonly spellcheck="false">Task:
+Input or non-sensitive example:
+Expected output:
+How we’ll check it:</textarea><button class="button" id="copy-brief" type="button" hidden>Copy brief</button><span id="copy-status" role="status"></span></div>
+</div></section>
 </main>
-<footer><div class="wrap"><span>Chatyear · dcy-2020</span><a href="#top">Back to top ↑</a></div></footer>
+<footer class="wrap foot"><span>Chatyear · dcy-2020</span><a href="#top">Back to top</a></footer>
+<script>
+const button=document.getElementById('copy-brief'), brief=document.getElementById('brief-text'), status=document.getElementById('copy-status');
+button.hidden=false;
+button.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(brief.value);status.textContent='Copied.'}
+  catch{brief.focus();brief.select();status.textContent='Selected. Use your device’s Copy command.'}
+});
+</script>
 </body>
 </html>
