@@ -41,7 +41,7 @@ h2{font-size:clamp(2.05rem,4.5vw,3.65rem)}
 h3{font-size:clamp(1.45rem,2.65vw,2.05rem);margin:.45rem 0 .65rem}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .card{display:flex;flex-direction:column;min-width:0;gap:.65rem;background:var(--light);border:1px solid var(--line);border-radius:.55rem;padding:clamp(1.15rem,3vw,2rem)}
-.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr .67fr;gap:clamp(1rem,3vw,2.4rem);border-top:4px solid var(--rust)}
+.more{padding-top:1.35rem;margin-top:1.35rem;border-top:1px solid var(--line)}.more p{max-width:65ch;color:var(--muted);margin-top:.6rem}.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr .67fr;gap:clamp(1rem,3vw,2.4rem);border-top:4px solid var(--rust)}
 .card p:not(.eyebrow){color:var(--muted);max-width:56ch}
 .links{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.1rem;margin-top:auto;padding-top:.85rem;font-size:.9rem;font-weight:700}
 .links a:hover,.text-link:hover{color:var(--rust)}
@@ -88,18 +88,22 @@ h3{font-size:clamp(1.45rem,2.65vw,2.05rem);margin:.45rem 0 .65rem}
 <g fill="#d8e2df" font-family="monospace" font-size="12"><text x="58" y="105">run_a.csv</text><text x="58" y="134">run_b.csv</text><text x="58" y="163">run_c.tsv</text><text x="184" y="60">XY OVERLAY</text><text x="184" y="211">+ ONE PLOT PER FILE</text></g>
 <g fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#e0ef98" d="M188 171C233 175 233 119 269 132S314 112 335 97s53-41 82-30"/><path stroke="#f3a98a" d="M188 161C220 159 243 144 268 150s51-38 77-39 44-32 72-21" stroke-dasharray="5 5"/><path stroke="#9cd7e0" d="M188 175C235 182 237 160 266 163s43-32 80-31 46-26 71-22" stroke-dasharray="1 6"/></g>
 </svg>
-<figcaption class="board-foot"><span>CSV / TSV → CHARTS</span><span>ILLUSTRATIVE DATA</span></figcaption>
+<figcaption class="board-foot"><span>CSV / TSV → CHARTS</span><span><a href="./csv-demo.html">Try built-in samples</a></span></figcaption>
 </figure>
 </section>
 <section class="wrap" id="work" aria-labelledby="work-title"><div class="work">
-<div class="section-title"><h2 id="work-title">Selected projects</h2><p class="label">01–03 / Code, tools &amp; mods</p></div>
+<div class="section-title"><h2 id="work-title">Selected projects</h2><p class="label">Code, tools &amp; mods</p></div>
 <div class="grid">
 <article class="card featured"><div><p class="eyebrow">01 / Python CLI</p><h3>The Witcher 3 Compatibility Tool</h3><p>I turned a recurring naming conflict in older mod scripts into a Python tool. It scans for issues, previews a diff and makes backups before changing files.</p><div class="links"><a href="https://github.com/dcy-2020/witcher3-compat-tool/blob/main/README.en.md">Read the project notes</a><a href="https://github.com/dcy-2020/witcher3-compat-tool/blob/main/docs/VALIDATION.md">See the validation</a></div></div>
 <div class="evidence"><span class="label">What I tested</span><dl><div><dt>Scripts scanned from a backup</dt><dd>56</dd></div><div><dt>Staged copies restored byte for byte</dt><dd>49</dd></div></dl><p class="fine">The rollback test used copies. It did not test mods in-game.</p></div>
 </article>
-<article class="card"><div><p class="eyebrow">02 / Offline plotting</p><h3>Batch XY Plot Pack</h3><p>Open a batch of matching CSV or TSV files to get an overlay and one XY plot per file. Export editable SVGs or PNGs. The files stay in your browser.</p></div><ul class="tags" aria-label="Project details"><li>CSV / TSV</li><li>SVG / PNG</li><li>No upload</li></ul><div class="links"><a href="https://dcface.gumroad.com/l/batch-xy-plot-pack">See examples on Gumroad</a></div></article>
+<article class="card"><div><p class="eyebrow">02 / Offline plotting</p><h3>Batch XY Plot Pack</h3><p>Open a batch of matching CSV or TSV files to get an overlay and one XY plot per file. Export editable SVGs or PNGs. The files stay in your browser.</p></div><ul class="tags" aria-label="Project details"><li>CSV / TSV</li><li>SVG / PNG</li><li>No upload</li></ul><div class="links"><a href="./csv-demo.html">Try the CSV demo</a><a href="https://dcface.gumroad.com/l/batch-xy-plot-pack">Full tool on Gumroad</a></div></article>
 <article class="card"><div><p class="eyebrow">03 / JavaScript mod</p><h3>Phantom Blade Zero: Manual Save Slots</h3><p>Raises the manual save cap without replacing the game’s save menu. The release notes document in-game testing with 27 manual saves.</p></div><ul class="tags" aria-label="Project details"><li>Game mod</li><li>Tested in-game</li></ul><div class="links"><a href="https://github.com/dcy-2020/PBZManualSave500">Read the test notes</a><a href="https://www.nexusmods.com/phantombladezero/mods/1080">View on Nexus Mods</a></div></article>
-</div></div></section>
+<article class="card"><div><p class="eyebrow">04 / Subtitle workflow</p><h3>Subtitle Spreadsheet Round-Trip</h3><p>A 20-cue synthetic sample showing how to review subtitle text in a spreadsheet and export it back to a subtitle file.</p></div><div class="links"><a href="https://dcface.gumroad.com/l/subtitle-roundtrip-sample">See the workflow sample</a></div></article>
+<article class="card"><div><p class="eyebrow">05 / Spreadsheet sample</p><h3>Excel Cleanup &amp; Exceptions</h3><p>Three differently formatted sheets, one summary, and an exceptions tab that shows exactly which rows need attention. Built with synthetic data.</p></div><div class="links"><a href="./excel-sample.html">View and download the sample workbook</a></div></article>
+</div>
+<aside class="more" aria-labelledby="more-title"><p class="eyebrow" id="more-title">Also on my workbench</p><p><a href="https://github.com/dcy-2020/GameAuto"><strong>GameAuto Daily</strong></a> is a Windows interface for scheduling tasks and reviewing logs. It coordinates existing open-source tools that perform the in-game steps.</p><p>I like keeping file tools local when they can be. When a tool might change your files, I want you to see the diff first and have a way back.</p></aside>
+</div></section>
 <section class="contract" id="collaborate" aria-labelledby="contract-title"><div class="wrap contract-grid">
 <div><span class="eyebrow">Work with me</span><h2 id="contract-title">Tell me what you need built.</h2><p>A Python script, a repetitive CSV or Excel workflow, a batch of plots, or a mod bug with clear steps to reproduce. Tell me what you have and what a good result looks like.</p><p class="fine">If I shared this with a proposal, reply on that platform. Keep sensitive data out of the first sample.</p></div>
 <div class="brief"><label class="label" for="brief-text">A short brief you can copy</label><textarea id="brief-text" readonly spellcheck="false">Task:
